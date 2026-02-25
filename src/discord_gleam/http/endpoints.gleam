@@ -619,7 +619,7 @@ pub fn get_guild_channels(
 ) -> Result(String, error.DiscordError) {
   let request =
     request.new_with_body(
-      http.Post,
+      http.Get,
       "/applications/" <> client_id <> "/guilds/" <> guild_id <> "/channels",
       token,
     )
