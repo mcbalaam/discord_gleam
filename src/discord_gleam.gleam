@@ -475,3 +475,10 @@ pub fn request_guild_members(
     nonce,
   )
 }
+
+pub fn request_guild_channels(
+  bot: bot.Bot,
+  guild_id guild_id: snowflake.Snowflake,
+) -> Result(String, error.DiscordError) {
+  endpoints.get_guild_channels(bot.token, bot.client_id, guild_id)
+}

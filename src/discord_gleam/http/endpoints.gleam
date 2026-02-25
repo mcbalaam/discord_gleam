@@ -610,3 +610,43 @@ pub fn interaction_send_text(
     }
   }
 }
+
+/// Fetch a list of channel IDs the guild has
+pub fn get_guild_channels(
+  token: String,
+  client_id: String,
+  guild_id: String,
+) -> Result(String, error.DiscordError) {
+  let request =
+    request.new_with_body(
+      http.Post,
+      "/applications/" <> client_id <> "/guilds/" <> guild_id <> "/channels",
+      token,
+    )
+
+  case httpc.send(request) {
+    Ok(resp) -> {
+      case resp.status {
+        200 -> {
+          logging.log(logging.Debug, "Fetched channels: " <> resp.body)
+
+          Ok(resp.body)
+        }
+
+        _ -> {
+          logging.log(logging.Error, "Failed to fetch guild channels")
+
+          Error(error.GenericHttpError(
+            status_code: resp.status,
+            body: resp.body,
+          ))
+        }
+      }
+    }
+    Error(err) -> {
+      logging.log(logging.Error, "Failed to fetch guild channels")
+
+      Error(error.HttpError(err))
+    }
+  }
+}
